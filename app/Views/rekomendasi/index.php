@@ -27,7 +27,7 @@
             </form>
         </section>
     </div>
-    <footer class="mt-16 border-t border-stone-800 pt-6 text-sm text-stone-500">Estimasi pendukung keputusan, bukan saran medis.</footer>
+    <div class="mt-8 flex gap-5 text-sm"><a href="<?= site_url('produk') ?>" class="text-amber-300">Lihat data produk →</a><a href="<?= site_url('perhitungan') ?>" class="text-amber-300">Contoh perhitungan MOORA →</a></div><footer class="mt-16 border-t border-stone-800 pt-6 text-sm text-stone-500">Estimasi pendukung keputusan, bukan saran medis.</footer>
 </main>
 </body>
 </html>

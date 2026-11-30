@@ -35,6 +35,8 @@ class MooraService
         $akar = [];
         for ($j = 0; $j < 5; $j++) $akar[$j] = sqrt(array_sum(array_map(fn($r) => $r[$j] ** 2, $x)));
 
+        $normalisasi = [];
+        $terbobot = [];
         foreach ($rows as $i => &$p) {
             $r = [];
             foreach ($x[$i] as $j => $value) $r[$j] = $akar[$j] ? $value / $akar[$j] : 0;
@@ -42,6 +44,10 @@ class MooraService
             $benefit = $y[2] + $y[3];
             $cost = $y[0] + $y[1] + $y[4];
             $p['yi'] = $benefit - $cost;
+            $p['normalisasi'] = $r;
+            $p['terbobot'] = $y;
+            $normalisasi[$p['kode']] = $r;
+            $terbobot[$p['kode']] = $y;
         }
         unset($p);
 
@@ -52,7 +58,17 @@ class MooraService
         foreach ($aman as $i => &$p) $p['peringkat_aman'] = $i + 1;
         unset($p);
 
-        return compact('rows', 'aman', 'delta', 'faktor', 'ambang', 'toleransi', 'waktuParuh');
+        return [
+            'rows' => $rows, 'aman' => $aman, 'delta' => $delta, 'faktor' => $faktor,
+            'ambang' => $ambang, 'toleransi' => $toleransi, 'waktuParuh' => $waktuParuh,
+            'matriks' => $x, 'akar' => $akar, 'normalisasi' => $normalisasi,
+            'terbobot' => $terbobot, 'kriteria' => $this->config->kriteria,
+        ];
+    }
+
+    public function produk(): array
+    {
+        return array_map(fn($p) => [...$p, 'harga' => $p['harga_usd'] * $this->config->kurs], $this->config->produk);
     }
 
     private function parseJam(string $value): float
