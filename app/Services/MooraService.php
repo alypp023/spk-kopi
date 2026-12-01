@@ -14,6 +14,9 @@ class MooraService
 
     public function hitung(string $jamMinum, string $jamTidur, string $toleransi, float $waktuParuh = 5.0): array
     {
+        // Waktu paruh ditetapkan oleh sistem dan tidak dapat diubah oleh user.
+        $waktuParuh = 5.0;
+
         if (!isset($this->config->ambang[$toleransi])) {
             throw new InvalidArgumentException('Profil toleransi tidak valid.');
         }
